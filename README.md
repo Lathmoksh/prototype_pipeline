@@ -73,3 +73,14 @@ The pipeline integrates neural network inference with image processing safeguard
    * **Physical Spacing Verification (`consec_ratio`)**: Computes consecutive empty rows using sliding Otsu auto-threshold windows to verify the presence of winding gaps.
    * **Defect Spike Checks (`row_cv` & `max_diff_norm`)**: Computes intensity variance metrics to verify irregularities.
 4. **Override Blending Decider**: Blends NN confidence with OpenCV metrics to neutralize false alarms (e.g., color-contrast shifts on clean spools) or correct classification errors (reverting false skipping predictions to gooping). Labeled defect rectangles are saved in the `output/` directory.
+
+
+---
+
+## Sample Detection Results
+
+The hybrid pipeline generates annotated images identifying defect classes (`skipping`, `gooping`) with bounding boxes:
+
+| Defect Identification & Lane Bounding | Multi-Spool Sheet Verification |
+|:---:|:---:|
+| ![Sample 1](output/DSC02261_result.JPG) | ![Sample 2](output/DSC02264_result.JPG) |
